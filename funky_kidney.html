@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Funky Kid-Knees 🫘</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Fredoka+One&family=Comic+Neue:wght@700&display=swap');
+
+        /* --- THE FUNKY BASE --- */
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100vh;
+            overflow: hidden; /* No scrolling allowed! */
+            background: linear-gradient(45deg, #FF00CC, #3333FF, #00FFCC, #FFFF00);
+            background-size: 400% 400%;
+            animation: gradientBG 10s ease infinite;
+            font-family: 'Comic Neue', cursive;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            text-align: center;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* --- THE CONTAINER --- */
+        #game-boy {
+            background: rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(15px);
+            border: 5px solid #fff;
+            border-radius: 30px;
+            padding: 2rem;
+            width: 90%;
+            max-width: 600px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            position: relative;
+            transform: rotate(-1deg);
+            transition: transform 0.3s;
+        }
+
+        #game-boy:hover {
+            transform: rotate(1deg) scale(1.01);
+        }
+
+        /* --- TYPOGRAPHY --- */
+        h1 {
+            font-family: 'Fredoka One', cursive;
+            font-size: 3rem;
+            text-shadow: 4px 4px 0px #000;
+            margin-bottom: 20px;
+            color: #FFFF00;
+        }
+
+        p {
+            font-size: 1.5rem;
+            line-height: 1.4;
+            text-shadow: 2px 2px 0px #000;
+            margin-bottom: 30px;
+        }
+
+        /* --- THE GOOFY BUTTONS --- */
+        .funky-btn {
+            background-color: #ff0055;
+            color: white;
+            border: 4px solid #000;
+            padding: 15px 30px;
+            font-size: 1.5rem;
+            font-family: 'Fredoka One', cursive;
+            cursor: pointer;
+            border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
+            box-shadow: 5px 5px 0px #000;
+            transition: all 0.2s;
+            text-decoration: none;
+            display: inline-block;
+            margin-top: 10px;
+        }
+
+        .funky-btn:hover {
+            transform: translate(-3px, -3px) rotate(-3deg);
+            box-shadow: 8px 8px 0px #000;
+            background-color: #ffcc00;
+            color: #000;
+        }
+
+        .funky-btn:active {
+            transform: translate(2px, 2px);
+            box-shadow: 2px 2px 0px #000;
+        }
+
+        /* --- EMOJI ANIMATIONS --- */
+        .emoji-big {
+            font-size: 5rem;
+            display: block;
+            margin: 0 auto 20px auto;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px) rotate(10deg); }
+        }
+
+        /* --- UPDATED DISCO SHAKE ANIMATION --- */
+        .kidney-party-img {
+            width: 80%;
+            max-width: 400px;
+            border-radius: 20px;
+            border: 8px solid #FFFF00;
+            box-shadow: 0 0 20px #FF00CC, 0 0 40px #3333FF;
+            margin-bottom: 20px;
+            /* Making them dance crazy! */
+            animation: discoShake 0.5s infinite alternate ease-in-out;
+        }
+
+        @keyframes discoShake {
+            0% { transform: scale(1) rotate(-3deg) translateY(0); filter: hue-rotate(0deg); }
+            50% { transform: scale(1.05) rotate(3deg) translateY(-10px); filter: hue-rotate(90deg); }
+            100% { transform: scale(1) rotate(-3deg) translateY(0); filter: hue-rotate(180deg); }
+        }
+
+        /* --- PAGE LOGIC --- */
+        .page {
+            display: none;
+            animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes popIn {
+            0% { opacity: 0; transform: scale(0.5); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+
+        /* --- CONFETTI --- */
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background-color: #fff;
+            animation: fall linear forwards;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="game-boy">
+        
+        <div id="page1" class="page active">
+            <span class="emoji-big">👋😎</span>
+            <h1>Welcome to... KID-KNEES?</h1>
+            <p>Welcome to the <strong>KID-KNEES</strong>!</p>
+            <p style="font-size: 1.2rem; opacity: 0.9;">
+                (Wait... that sounds like the actual knees of a small child 🦵👶. That would be weird. We definitely mean your organs. But hey, knees are cool too!)
+            </p>
+            <button class="funky-btn" onclick="nextPage(2)">Let's get Weird! 🚀</button>
+        </div>
+
+        <div id="page2" class="page">
+            <span class="emoji-big">💉🤖</span>
+            <h1>The Machine Life</h1>
+            <p>So, you're hanging out with the noisy beeping machine? <br><br> Look at it this way: You are basically a cyborg now. You are 50% human, 50% tubing, and 100% AWESOME.</p>
+            <button class="funky-btn" onclick="nextPage(3)">Yeah, I'm a Cyborg! 🤖</button>
+        </div>
+
+        <div id="page3" class="page">
+            <span class="emoji-big">🥁🤣</span>
+            <h1>Joke Time!</h1>
+            <p>Why did the kidney go to the costume party?</p>
+            <p style="color: #FFFF00; font-weight: bold;">Because he was organized!</p>
+            <p>(Get it? Organ-ized? I'll show myself out...)</p>
+            <button class="funky-btn" onclick="nextPage(4)">Groan... Next! 🍅</button>
+        </div>
+
+        <div id="page4" class="page">
+            <span class="emoji-big">🚿😂</span>
+            <h1>One More!</h1>
+            <p>What did one kidney say to the other during the filtering process?</p>
+            <p style="color: #FFFF00; font-weight: bold;">"Urine for a treat today!"</p>
+            <p>Okay, that was bad. But hey, you're smiling!</p>
+            <button class="funky-btn" onclick="nextPage(5)">Show me the HOPE ✨</button>
+        </div>
+
+        <div id="page5" class="page">
+            <span class="emoji-big">🦸‍♀️✨</span>
+            <h1>The Golden Bean</h1>
+            <p>Listen up! Dialysis is just the waiting room for greatness.</p>
+            <p>Your new sidekick (the new kidney) is out there somewhere, training for the Olympics just to meet you. It's gonna be MATCH MADE IN HEAVEN!</p>
+            <button class="funky-btn" onclick="nextPage(6)">I Believe! 🌈</button>
+        </div>
+
+        <div id="page6" class="page">
+            <span class="emoji-big">🎢🔮</span>
+            <h1>Future Forecast</h1>
+            <p>My crystal ball says: Less tubes, more pizza, and a lot more living to do.</p>
+            <p>Keep fighting, you glorious goofball. You got this!</p>
+            <button class="funky-btn" onclick="nextPage(7)">One last surprise? 🎁</button>
+        </div>
+
+         <div id="page7" class="page">
+            <img src="images/kidney party.png" alt="Funky Kidneys Partying" class="kidney-party-img">
+            <h1>PARTY TIME!</h1>
+            <p>This is your future! Just two cool beans having a disco party inside you.</p>
+            <p>Get ready to dance, because the good times are coming!</p>
+            <button class="funky-btn" onclick="restart()">Restart the madness! 🔄</button>
+        </div>
+
+    </div>
+
+    <script>
+        function nextPage(pageNum) {
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(page => page.classList.remove('active'));
+
+            const target = document.getElementById('page' + pageNum);
+            if(target) {
+                target.classList.add('active');
+            }
+
+            if(pageNum === 7) {
+                celebrate();
+            }
+        }
+
+        function restart() {
+            nextPage(1);
+        }
+
+        function celebrate() {
+            const colors = ['#ff0000', '#00ff00', '#0000ff', '#ffff00', '#ff00ff'];
+            for(let i=0; i<50; i++) {
+                const conf = document.createElement('div');
+                conf.classList.add('confetti');
+                conf.style.left = Math.random() * 100 + 'vw';
+                conf.style.top = -10 + 'px';
+                conf.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                conf.style.animationDuration = (Math.random() * 3 + 2) + 's';
+                document.body.appendChild(conf);
+                
+                setTimeout(() => {
+                    conf.remove();
+                }, 5000);
+            }
+        }
+
+        const styleSheet = document.createElement("style");
+        styleSheet.innerText = `
+            @keyframes fall {
+                0% { transform: translateY(0) rotate(0deg); }
+                100% { transform: translateY(110vh) rotate(720deg); }
+            }
+        `;
+        document.head.appendChild(styleSheet);
+    </script>
+
+</body>
+</html>
